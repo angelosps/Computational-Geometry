@@ -14,40 +14,32 @@ def read_points():
     return points
         
 
-def ccw(p1, p2, p3):
+def ccw(A, B, C):
     """Tests whether the turn formed by A, B, and C is ccw"""
-    return (p2.x - p1.x) * (p3.y - p1.y) > (p2.y - p1.y) * (p3.x - p1.x) 
+    return (B.x - A.x) * (C.y - A.y) > (B.y - A.y) * (C.x - A.x) 
+
 
 def graham_scan(points):
     """Implementation of Graham's Scan algorithm"""
     points = sorted(points, key=lambda point: (point.x, point.y))
-    L_upper = [points[0], points[1]]
 
-    for p in points[2:]:
-        L_upper.append(p)
-        while len(L_upper) > 2 and \
-            ccw(L_upper[-3], L_upper[-2], L_upper[-1]):
-            tmp = L_upper.pop()
-            _ = L_upper.pop()
-            L_upper.append(tmp)
-
-    L_lower = [points[-1], points[-2]]
-
-    for p in reversed(points[:-2]):
-        L_lower.append(p)
-        while len(L_lower) > 2 and \
-            ccw(L_lower[-3], L_lower[-2], L_lower[-1]):
-            tmp = L_lower.pop()
-            _ = L_lower.pop()
-            L_lower.append(tmp)
-
-    L_lower.remove(L_lower[0])
-    L_lower.remove(L_lower[-1])
-    L_upper.extend(L_lower)
-
-    return Polygon(L_upper)
-
+    upper_hull = create_hull(points)
+    lower_hull = create_hull(reversed(points))
     
+    hull_points = upper_hull + lower_hull[1:-1]
+    
+    return Polygon(hull_points)
+
+
+def create_hull(points):
+    """Helper method to create the upper / lower hull"""
+    hull = []
+    for p in points:
+        hull.append(p)
+        while len(hull) > 2 and ccw(hull[-3], hull[-2], hull[-1]):
+            hull.pop(-2)
+    return hull
+
 def main():
     points = read_points()
     convex_hull = graham_scan(points)
