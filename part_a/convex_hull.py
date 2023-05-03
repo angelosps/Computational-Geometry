@@ -1,6 +1,7 @@
-from objects import Point, Polygon
+from objects import Point
 from incremental import graham_scan
 from gift_wrapping import jarvis
+from divide_and_conquer import dnc
 
 def read_points():
     points = []
@@ -9,7 +10,7 @@ def read_points():
         x,y = str(input()).split()
         points.append(Point(float(x), float(y)))
 
-    print(f"Point-Set:\n")
+    print("Point-Set:\n")
     for i, p in enumerate(points):
         print(f"P{(i+1)}: {p}")
     print()
@@ -21,10 +22,11 @@ def main():
     
     graham_hull = graham_scan(points)
     print(f"Graham's Scan Convex Hull: {graham_hull}")
-    jarvs_hull = jarvis(points)
-    print(f"Jarvis' Convex Hull: {jarvs_hull}")
-    
-    assert graham_hull == jarvs_hull
+    jarvis_hull = jarvis(points)
+    print(f"Jarvis' Convex Hull: {jarvis_hull}")
+    assert graham_hull == jarvis_hull
+    dnc_hull = dnc(points)
+    assert graham_hull == dnc_hull
 
 if __name__ == "__main__":
     main()
