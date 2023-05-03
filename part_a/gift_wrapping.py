@@ -1,18 +1,5 @@
-from objects import Point, Polygon
+from objects import Polygon
 from math import sqrt
-
-def read_points():
-    points = []
-    n = int(input())
-    for _ in range(0, n):
-        x,y = str(input()).split()
-        points.append(Point(float(x), float(y)))
-
-    print(f"Point-Set:\n")
-    for i, p in enumerate(points):
-        print(f"P{(i+1)}: {p}")
-    print()
-    return points
 
 CCW = 1
 CW = -1
@@ -28,7 +15,7 @@ def orientation(p1, p2, p3):
         return COLLINEAR
     
 def is_between(p1, p2, p3):
-    def dist():
+    def dist(p1, p2):
         return sqrt((p2.y-p1.y)**2 + (p2.x-p1.x)**2)
 
     # Check if b is collinear with a and c
@@ -54,12 +41,3 @@ def jarvis(points):
         if cur_point == ch[0]:
             break
     return Polygon(ch)
-
-
-def main():
-    points = read_points()
-    convex_hull = jarvis(points)
-    print(f"Convex Hull: {convex_hull}")
-
-if __name__ == "__main__":
-    main()
