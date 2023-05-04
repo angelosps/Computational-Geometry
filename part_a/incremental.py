@@ -1,8 +1,8 @@
 from objects import Polygon
 
-def ccw(A, B, C):
+def ccw(p1, p2, p3):
     """Tests whether the turn formed by A, B, and C is ccw"""
-    return (B.x - A.x) * (C.y - A.y) > (B.y - A.y) * (C.x - A.x) 
+    return (p2.x - p1.x) * (p3.y - p1.y) > (p2.y - p1.y) * (p3.x - p1.x) 
 
 
 def graham_scan(points):

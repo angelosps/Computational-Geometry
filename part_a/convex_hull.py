@@ -26,6 +26,7 @@ def main():
     print(f"Jarvis' Convex Hull: {jarvis_hull}")
     assert graham_hull == jarvis_hull
     dnc_hull = dnc(points)
+    print(f"DnC Convex Hull: {dnc_hull}")
     assert graham_hull == dnc_hull
 
 if __name__ == "__main__":
