@@ -5,7 +5,6 @@ CCW = 1
 CW = -1
 COLLINEAR = 0
 
-
 def orientation(p1, p2, p3):
     d = (p3.y - p2.y) * (p2.x - p1.x) - (p2.y - p1.y) * (p3.x - p2.x)
     if d > 0:  # CCW

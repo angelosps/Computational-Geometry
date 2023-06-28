@@ -2,7 +2,7 @@ from objects import Point
 from incremental import graham_scan
 from gift_wrapping import jarvis
 from divide_and_conquer import dnc
-
+from quickhull import quickhull
 
 def read_points():
     points = []
@@ -30,7 +30,10 @@ def main():
     dnc_hull = dnc(points)
     print(f"DnC Convex Hull: {dnc_hull}")
     assert graham_hull == dnc_hull
-
+    quick_hull = quickhull(points)
+    print(f"Quick Hull: {quick_hull}")
+    quick_hull.plot_polygon()
+    assert quick_hull == dnc_hull
 
 if __name__ == "__main__":
     main()
