@@ -11,7 +11,7 @@ def graham_scan(points):
     points = sorted(points, key=lambda point: (point.x, point.y))
 
     upper_hull = create_hull(points)
-    lower_hull = create_hull(reversed(points))
+    lower_hull = create_hull(points[::-1])
 
     hull_points = upper_hull + lower_hull[1:-1]
 
@@ -20,9 +20,9 @@ def graham_scan(points):
 
 def create_hull(points):
     """Helper method to create the upper / lower hull"""
-    hull = []
-    for p in points:
+    hull = points[:2]
+    for p in points[2:]:
         hull.append(p)
-        while len(hull) > 2 and ccw(hull[-3], hull[-2], hull[-1]):
+        while len(hull) > 2 and not ccw(hull[-3], hull[-2], hull[-1]):
             hull.pop(-2)
     return hull

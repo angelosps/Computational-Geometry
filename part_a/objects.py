@@ -1,6 +1,5 @@
 class Point:
     """Class representing a Point in 2 dimensions"""
-
     def __init__(self, x=0, y=0):
         self.x = x
         self.y = y
@@ -22,12 +21,11 @@ class Line:
         if (self.p2.x - self.p1.x) != 0:
             self.slope = (self.p2.y - self.p1.y) / (self.p2.x - self.p1.x)
 
-import matplotlib.pyplot as plt
 
 class Polygon:
     """Class representing a Polygon"""
-
-    def __init__(self, *vertices):
+    def __init__(self, *vertices, point_set=None):
+        self.point_set = point_set
         if len(vertices) == 1 and isinstance(vertices[0], list):
             self.vertices = vertices[0]
         else:
@@ -42,14 +40,3 @@ class Polygon:
 
     def add_vertex(self, vertex):
         self.vertices.append(vertex)
-
-    def plot_polygon(self):
-        plt.figure()
-
-        for i in range(len(self.vertices)):
-            if i != len(self.vertices)-1:
-                plt.plot([self.vertices[i].x, self.vertices[i+1].x], [self.vertices[i].y, self.vertices[i+1].y], 'ro-')
-            else:
-                plt.plot([self.vertices[i].x, self.vertices[0].x], [self.vertices[i].y, self.vertices[0].y], 'ro-')
-
-        plt.show()
