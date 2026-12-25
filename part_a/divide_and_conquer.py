@@ -60,15 +60,38 @@ def make_tangent(
     return Line(left, right)
 
 
+def small_hull(points: list[Point]) -> list[Point]:
+    """Convex hull of a handful of points, in CCW order (monotone chain).
+
+    Used as the base case of the merge: concatenating the two sub-hulls is only
+    valid when their union is already convex, which does not hold in general.
+    """
+    unique = sorted({(point.x, point.y) for point in points})
+    if len(unique) <= 2:
+        return [Point(x, y) for x, y in unique]
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower = []
+    for point in unique:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], point) <= 0:
+            lower.pop()
+        lower.append(point)
+
+    upper = []
+    for point in reversed(unique):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], point) <= 0:
+            upper.pop()
+        upper.append(point)
+
+    return [Point(x, y) for x, y in lower[:-1] + upper[:-1]]
+
+
 def merge_hulls(hull1: list[Point], hull2: list[Point]) -> list[Point]:
     """Helper function to merge left and right hulls"""
-    if len(hull1) == 1 or len(hull2) == 1:
-        return hull1 + hull2
-
-    if len(hull1) == 2 and len(hull2) == 2:
-        hull1 = sorted(hull1, key=lambda point: point.y, reverse=True)
-        hull2 = sorted(hull2, key=lambda point: point.y)
-        return hull1 + hull2
+    if len(hull1) <= 2 or len(hull2) <= 2:
+        return small_hull(hull1 + hull2)
 
     hull1_most_right = max(hull1, key=lambda point: point.x)
     hull2_most_left = min(hull2, key=lambda point: point.x)
